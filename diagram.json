@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "author": "Quốc Cường Trần",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-mega",
+      "id": "mega",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -90,
+      "left": 200,
+      "attrs": {
+        "color": "yellow",
+        "label": "Main LED"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -90,
+      "left": 280,
+      "attrs": {
+        "color": "green",
+        "label": "Auto Mode"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -50,
+      "left": 200,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -50,
+      "left": 280,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 100,
+      "left": 350,
+      "attrs": {
+        "color": "blue",
+        "label": "Mode"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 180,
+      "left": 350,
+      "attrs": {
+        "color": "red",
+        "label": "LED"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -150,
+      "left": 400,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 50,
+      "left": 500,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 120,
+      "left": 500,
+      "attrs": {
+        "value": "10000"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "mega:13",
+      "r1:1",
+      "green",
+      []
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "green",
+      []
+    ],
+    [
+      "led1:C",
+      "mega:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mega:12",
+      "r2:1",
+      "blue",
+      []
+    ],
+    [
+      "r2:2",
+      "led2:A",
+      "blue",
+      []
+    ],
+    [
+      "led2:C",
+      "mega:GND.1",
+      "black",
+      []
+    ],
+    [
+      "btn1:1.l",
+      "mega:3",
+      "blue",
+      []
+    ],
+    [
+      "btn1:2.l",
+      "mega:GND.2",
+      "black",
+      []
+    ],
+    [
+      "btn2:1.l",
+      "mega:4",
+      "red",
+      []
+    ],
+    [
+      "btn2:2.l",
+      "mega:GND.2",
+      "black",
+      []
+    ],
+    [
+      "pir1:VCC",
+      "mega:5V",
+      "red",
+      []
+    ],
+    [
+      "pir1:GND",
+      "mega:GND.3",
+      "black",
+      []
+    ],
+    [
+      "pir1:OUT",
+      "mega:2",
+      "green",
+      []
+    ],
+    [
+      "ldr1:VCC",
+      "mega:5V",
+      "red",
+      []
+    ],
+    [
+      "ldr1:GND",
+      "r3:1",
+      "black",
+      []
+    ],
+    [
+      "r3:2",
+      "mega:GND.4",
+      "black",
+      []
+    ],
+    [
+      "ldr1:AO",
+      "mega:A5",
+      "yellow",
+      []
+    ]
+  ],
+  "dependencies": {}
+
+}
